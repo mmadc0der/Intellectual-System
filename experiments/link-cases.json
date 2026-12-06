@@ -1,0 +1,10 @@
+[
+  {"id":"exact-en","language":"en","mention":"VIP customer","expected":["VIPTier"]},
+  {"id":"exact-ru","language":"ru","mention":"VIP-клиент","expected":["VIPTier"]},
+  {"id":"alias-en","language":"en","mention":"risk","expected":["risk_score"]},
+  {"id":"alias-ru","language":"ru","mention":"риск","expected":["risk_score"]},
+  {"id":"typo-en","language":"en","mention":"shipmnt","expected":["Shipment"]},
+  {"id":"typo-ru","language":"ru","mention":"отгрзука","expected":["Shipment"]},
+  {"id":"off-schema-en","language":"en","mention":"shipment carrier","expected":[]},
+  {"id":"off-schema-ru","language":"ru","mention":"адрес склада","expected":[]}
+]

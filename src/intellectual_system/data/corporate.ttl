@@ -1,0 +1,68 @@
+@prefix ent: <https://example.com/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ent:Fixture a owl:Ontology ;
+    owl:versionInfo "synthetic-1" ;
+    rdfs:label "Synthetic shipment fixture"@en, "Синтетические данные об отгрузках"@ru .
+
+ent:Customer a owl:Class ; rdfs:label "customer"@en, "клиент"@ru .
+ent:VIPTier a owl:Class ; rdfs:subClassOf ent:Customer ;
+    rdfs:label "VIP customer"@en, "VIP-клиент"@ru ;
+    skos:altLabel "VIP customers"@en, "VIP-клиенты"@ru, "вип-клиент"@ru .
+ent:PlatinumTier a owl:Class ; rdfs:subClassOf ent:VIPTier ;
+    rdfs:label "platinum customer"@en, "платиновый клиент"@ru .
+ent:Order a owl:Class ; rdfs:label "order"@en, "заказ"@ru .
+ent:Shipment a owl:Class ; rdfs:label "shipment"@en, "отгрузка"@ru ;
+    skos:altLabel "shipments"@en, "отгрузки"@ru .
+
+ent:placedBy a owl:ObjectProperty ; rdfs:domain ent:Order ; rdfs:range ent:Customer ;
+    rdfs:label "placed by"@en, "оформлен клиентом"@ru .
+ent:partOfOrder a owl:ObjectProperty ; rdfs:domain ent:Shipment ; rdfs:range ent:Order ;
+    rdfs:label "part of order"@en, "часть заказа"@ru .
+ent:risk_score a owl:DatatypeProperty ; rdfs:domain ent:Shipment ; rdfs:range xsd:decimal ;
+    rdfs:label "risk score"@en, "оценка риска"@ru ;
+    skos:altLabel "risk"@en, "риск"@ru .
+ent:name a owl:DatatypeProperty ; rdfs:domain ent:Customer ; rdfs:range xsd:string ;
+    rdfs:label "name"@en, "название"@ru .
+ent:shipmentId a owl:DatatypeProperty ; rdfs:domain ent:Shipment ; rdfs:range xsd:string ;
+    rdfs:label "shipment ID"@en, "идентификатор отгрузки"@ru .
+
+ent:Customer_Alpha a ent:VIPTier ;
+    ent:name "Alpha Logistics" ;
+    rdfs:label "Alpha Logistics"@en, "Альфа Логистикс"@ru .
+ent:Customer_Beta a ent:PlatinumTier ;
+    ent:name "Beta Freight" ;
+    rdfs:label "Beta Freight"@en, "Бета Фрейт"@ru .
+ent:Customer_Gamma a ent:Customer ;
+    ent:name "Gamma Cargo" ;
+    rdfs:label "Gamma Cargo"@en, "Гамма Карго"@ru .
+ent:Customer_Delta a ent:VIPTier ;
+    ent:name "Delta Transport" ;
+    rdfs:label "Delta Transport"@en, "Дельта Транспорт"@ru .
+
+ent:Order_Alpha a ent:Order ; ent:placedBy ent:Customer_Alpha .
+ent:Order_Beta a ent:Order ; ent:placedBy ent:Customer_Beta .
+ent:Order_Gamma a ent:Order ; ent:placedBy ent:Customer_Gamma .
+
+ent:Shipment_001 a ent:Shipment ; ent:partOfOrder ent:Order_Alpha ;
+    ent:shipmentId "S-001" ; ent:risk_score 0.80 ;
+    rdfs:label "shipment S-001"@en, "отгрузка S-001"@ru .
+ent:Shipment_002 a ent:Shipment ; ent:partOfOrder ent:Order_Alpha ;
+    ent:shipmentId "S-002" ; ent:risk_score 0.70 ;
+    rdfs:label "shipment S-002"@en, "отгрузка S-002"@ru .
+ent:Shipment_003 a ent:Shipment ; ent:partOfOrder ent:Order_Beta ;
+    ent:shipmentId "S-003" ; ent:risk_score 0.91 ;
+    rdfs:label "shipment S-003"@en, "отгрузка S-003"@ru .
+ent:Shipment_004 a ent:Shipment ; ent:partOfOrder ent:Order_Gamma ;
+    ent:shipmentId "S-004" ; ent:risk_score 0.98 ;
+    rdfs:label "shipment S-004"@en, "отгрузка S-004"@ru .
+ent:Shipment_005 a ent:Shipment ; ent:partOfOrder ent:Order_Beta ;
+    ent:shipmentId "S-005" ; ent:risk_score 0.35 ;
+    rdfs:label "shipment S-005"@en, "отгрузка S-005"@ru .
+ent:Shipment_006 a ent:Shipment ; ent:partOfOrder ent:Order_Beta ;
+    ent:shipmentId "S-006" ;
+    rdfs:label "shipment S-006"@en, "отгрузка S-006"@ru .

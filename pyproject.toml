@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "intellectual-system"
+version = "0.2.0"
+description = "Reproducible, bilingual RDF/SPARQL and DeepSeek Harness research prototype"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+  "mcp>=1.27,<2",
+  "pyparsing>=3.2,<4",
+  "rdflib>=7.4,<8",
+]
+
+[project.optional-dependencies]
+dsh = ["deepseek-harness-sdk==0.2.3a3", "pydantic>=2.12,<3"]
+
+[project.scripts]
+isys-mcp = "intellectual_system.mcp_server:main"
+isys-eval = "intellectual_system.evaluate:main"
+isys-dsh = "intellectual_system.harness:main"
+isys-web = "intellectual_system.web:main"
+
+[dependency-groups]
+dev = ["pytest>=8.4,<10"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/intellectual_system"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

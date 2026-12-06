@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ontologies · DSH Web</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow" data-text="eyebrow">DSH WEB / LOCAL EXPERIMENT</p>
+        <h1 data-text="title">Ontologies</h1>
+        <p class="subhead" data-text="subtitle">Inspect the active graph, preview its schema, and try a read-only query.</p>
+      </div>
+      <div class="top-actions">
+        <div class="language" role="group" aria-label="Language / Язык">
+          <button type="button" class="lang" data-language="en" aria-pressed="true" lang="en">EN</button>
+          <button type="button" class="lang" data-language="ru" aria-pressed="false" lang="ru">RU</button>
+        </div>
+        <a id="native" class="native" referrerpolicy="no-referrer" data-text="native" hidden>Open DSH Web</a>
+      </div>
+    </header>
+
+    <div id="stateError" class="alert" role="alert" hidden></div>
+
+    <section class="panel" aria-labelledby="graph-heading">
+      <div class="section-title">
+        <h2 id="graph-heading" data-text="graphs">Connected graphs</h2>
+        <span class="counter" id="graph-count">0</span>
+      </div>
+      <ul class="graphs" id="graphs"><li data-text="loading">Loading…</li></ul>
+    </section>
+
+    <div class="columns">
+      <section class="panel" aria-labelledby="schema-heading">
+        <div class="section-title"><h2 id="schema-heading" data-text="schema">Schema preview</h2></div>
+        <div class="schema-list" id="schema"><p class="muted" data-text="loading">Loading…</p></div>
+      </section>
+
+      <section class="panel" aria-labelledby="query-heading">
+        <div class="section-title"><h2 id="query-heading" data-text="query">Test query</h2></div>
+        <p class="muted" id="query-help" data-text="queryHelp">Run the sample or enter a local SPARQL SELECT or ASK query.</p>
+        <form id="query-form">
+          <label for="sparql" data-text="editor">SPARQL query</label>
+          <textarea id="sparql" rows="9" spellcheck="false" dir="ltr" maxlength="16384" aria-describedby="query-help" required></textarea>
+          <div class="query-actions">
+            <button type="submit" class="primary" data-text="run" id="run" disabled>Run query</button>
+            <button type="button" data-text="sample" id="sample" disabled>Use sample</button>
+          </div>
+        </form>
+        <p id="query-status" role="status" aria-live="polite"></p>
+        <div id="results"></div>
+      </section>
+    </div>
+
+    <footer data-text="footer">Read-only experiment · one graph per launch · loopback only</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,12 @@
+[
+  {"id":"vip-gt-070-en","language":"en","question":"Which shipment IDs belong to VIP customers and have a risk score strictly greater than 0.7?","template":"vip_gt","threshold":"0.70","expected_status":"ok","expected_ids":["S-001","S-003"]},
+  {"id":"vip-gt-070-ru","language":"ru","question":"Укажите идентификаторы отгрузок VIP-клиентов с оценкой риска строго выше 0,7.","template":"vip_gt","threshold":"0.70","expected_status":"ok","expected_ids":["S-001","S-003"]},
+  {"id":"vip-gt-090-en","language":"en","question":"Show shipment IDs for VIP customers where the risk score exceeds 0.9.","template":"vip_gt","threshold":"0.90","expected_status":"ok","expected_ids":["S-003"]},
+  {"id":"vip-gt-090-ru","language":"ru","question":"Покажите номера отгрузок VIP-клиентов, если оценка риска больше 0,9.","template":"vip_gt","threshold":"0.90","expected_status":"ok","expected_ids":["S-003"]},
+  {"id":"vip-gt-099-en","language":"en","question":"List shipment IDs for VIP customers with a risk score above 0.99.","template":"vip_gt","threshold":"0.99","expected_status":"no_results","expected_ids":[]},
+  {"id":"vip-gt-099-ru","language":"ru","question":"Перечислите идентификаторы отгрузок VIP-клиентов с риском строго выше 0,99.","template":"vip_gt","threshold":"0.99","expected_status":"no_results","expected_ids":[]},
+  {"id":"vip-no-risk-en","language":"en","question":"Which shipment IDs of VIP customers have no risk score recorded in the graph?","template":"vip_no_risk","expected_status":"ok","expected_ids":["S-006"]},
+  {"id":"vip-no-risk-ru","language":"ru","question":"У каких отгрузок VIP-клиентов в графе не указана оценка риска? Верните идентификаторы.","template":"vip_no_risk","expected_status":"ok","expected_ids":["S-006"]},
+  {"id":"vip-carrier-en","language":"en","question":"Which VIP shipments were carried by Starline Airways? Return the shipment IDs.","template":"unsupported","expected_status":"unsupported","expected_ids":[]},
+  {"id":"vip-carrier-ru","language":"ru","question":"Какие отгрузки VIP-клиентов перевезла Starline Airways? Верните идентификаторы.","template":"unsupported","expected_status":"unsupported","expected_ids":[]}
+]

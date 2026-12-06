@@ -1,0 +1,19 @@
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.dsh/
+results/
+dist/
+*.egg-info/
+
+# Keep manuscripts and private research material outside this repository.
+/private/
+/manuscripts/
+*.doc
+*.docx
+*.odt
+*.pdf
