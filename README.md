@@ -4,6 +4,21 @@
 
 A small research prototype for answering questions against a synthetic corporate RDF graph. The ontology remains the source of facts. A DeepSeek Harness root agent coordinates; a dedicated child resolves terms, consults the schema and queries the graph through five local MCP tools.
 
+## Quick start: Web UI
+
+With Python 3.12 and [uv](https://docs.astral.sh/uv/) installed, run these commands from the repository root (PowerShell or a terminal):
+
+~~~sh
+uv sync --locked --extra dsh
+uv run --locked --extra dsh isys-web
+~~~
+
+1. Open the browser window launched by DeepSeek Harness, or use the local URL printed in the terminal (default port: **3080**).
+2. In the left navigation, open **Ontologies**. Click **Run query** to try the synthetic graph. The demo should return **S-001** and **S-003**. No API key is needed for this check.
+3. To ask a model a question, configure it under **Settings → Models** and start a chat with the **Ontology Research** preset.
+
+Press **Ctrl+C** in the terminal to stop the server. See the [full Web guide](docs/web.md) for loading a different Turtle graph or changing ports.
+
 ## Start offline
 
 Python 3.12 and [uv](https://docs.astral.sh/uv/) are enough. From the repository root:
@@ -16,10 +31,6 @@ uv run --locked isys-eval --mode grounding --out results/grounding.json
 ~~~
 
 The reference run checks hand-written SPARQL against ten small RU/EN cases. The grounding run compares lexical score thresholds on eight labeled mentions. Neither run calls a model.
-
-## Native Web UI and Ontologies panel
-
-Run `uv sync --locked --extra dsh`, then `uv run --locked --extra dsh isys-web`. Open **Ontologies** from native DSH’s left navigation or chat header for graph status, schema preview and read-only SPARQL. No model key is needed for these controls; the separate local panel is still available as a fallback. See the [Web quickstart](docs/web.md).
 
 ## Run with DeepSeek Harness
 
